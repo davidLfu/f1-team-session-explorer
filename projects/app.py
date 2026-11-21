@@ -13,7 +13,7 @@ from analysis import current_run, connect, report
 
 st.set_page_config(page_title="David Fu | F1 Team & Session Explorer",layout="wide")
 st.title("F1 Team & Session Explorer")
-st.caption("David Fu Â· Python + SQL Â· historical, reproducible analysis")
+st.caption("David Fu · Python + SQL · historical, reproducible analysis")
 
 
 
@@ -35,7 +35,7 @@ database=run / "warehouse.sqlite"
 quality=json.loads((run / "quality_report.json").read_text())
 with closing(connect(database)) as conn:
     sessions=[dict(r) for r in conn.execute("SELECT * FROM sessions ORDER BY date_start")]
-labels={r["session_key"]:f"{r['circuit_short_name']} Â· {r['session_name']} Â· {r['date_start'][:10]}" for r in sessions}
+labels={r["session_key"]:f"{r['circuit_short_name']} · {r['session_name']} · {r['date_start'][:10]}" for r in sessions}
 session=st.sidebar.selectbox("Session",list(labels),format_func=labels.get)
 with closing(connect(database)) as conn:
     teams=[r[0] for r in conn.execute("SELECT DISTINCT team_name FROM session_drivers WHERE session_key=? ORDER BY team_name",(session,))]
@@ -44,7 +44,7 @@ team=None if choice=="All teams" else choice
 view=st.sidebar.selectbox("Breakdown",["Team pace","Drivers","Teammates","Stints","Individual laps"])
 st.subheader(labels[session])
 st.warning("Descriptive comparisons only: compound matching does not control for fuel, traffic, tyre age, weather, or run plan.")
-st.caption(f"Pace reports use laps within {quality['pace_ratio']} Ã— each driver's session/compound best. Stint and individual-lap reports retain all accepted laps. This is a heuristic, not official classification.")
+st.caption(f"Pace reports use laps within {quality['pace_ratio']} × each driver's session/compound best. Stint and individual-lap reports retain all accepted laps. This is a heuristic, not official classification.")
 name={"Team pace":"teams","Drivers":"drivers","Teammates":"teammates","Stints":"stints","Individual laps":"laps"}[view]
 rows=report(database,name,session,team)
 if name=="laps" and rows:
