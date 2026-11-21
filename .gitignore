@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+*.zip
+*.tmp
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+tmp/
+.pytest_cache/
+projects/**/output/
+/output/*
+!/output/pdf/
+!/output/portfolio-covers/

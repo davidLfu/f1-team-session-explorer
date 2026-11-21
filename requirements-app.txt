@@ -1,0 +1,2 @@
+# Optional UI only; pipelines and their unit tests use the standard library.
+streamlit>=1.40,<2

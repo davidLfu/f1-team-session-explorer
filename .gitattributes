@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+# Preserve exact snapshot bytes: manifests validate SHA-256 hashes.
+projects/**/data/** -text
+*.pdf binary
+*.png binary
