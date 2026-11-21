@@ -1,38 +1,58 @@
 # F1 Team & Session Explorer
 
-![Project cover](docs/cover.png)
+Practice lap times are easy to rank and harder to compare fairly. Drivers use different tyres, complete different numbers of laps and follow different run plans. This project makes it easier to look at those differences before drawing a conclusion from a timing sheet.
 
-Reproducible OpenF1 snapshots, validated relational tables, resumable downloads and atomic report publication.
+The app explores team, driver, teammate, stint and lap data from Singapore 2023 Practice 1 and Practice 2. Its main engineering focus is reproducibility: keeping the original source files, recording the analysis settings and making sure an interrupted build does not replace the last usable result.
 
-Standalone Python + SQL project by David Fu, developed with AI assistance as an educational portfolio. It runs independently of the other sports repositories.
+![F1 project cover](docs/cover.png)
 
-## Run
+## Try the saved example
 
-Python 3.10+; pipelines need no external packages or API keys. Run from this repository folder.
+Open this repository folder in a terminal. Python 3.10+ is required; the pipeline itself has no external dependencies.
 
 ```sh
-python projects/run_all.py
-python -m unittest discover -s tests -v
+python projects/f1/tool.py build
+python projects/f1/tool.py report teams --session 9158 --team Ferrari
 ```
 
-Bundled data supports offline execution. Generated databases and reports are excluded from Git.
+This uses the included OpenF1 snapshot, so you do not need an API key or a network connection. The build prints the folder containing the new database and reports. The report command then shows Ferrari's Practice 1 summaries.
 
-## Interactive explorer
+For the app, run these commands from the same folder on Windows:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
-.\.venv\Scripts\python.exe -m streamlit run projects/app.py
+.venv/Scripts/python.exe -m pip install -r requirements-app.txt
+.venv/Scripts/python.exe -m streamlit run projects/app.py
 ```
 
-On macOS/Linux use `.venv/bin/python`. Open the local URL printed by Streamlit. This app contains only this repository's project.
+On macOS/Linux, use `.venv/bin/python` instead. Open the local URL printed by Streamlit. Start with Practice 1, Ferrari and Drivers; compare sample counts and compounds, then inspect the individual laps behind the medians. Keep the terminal running while using the app.
 
-## Understand the project
+## How the result is built
 
-- [Project documentation](projects/f1/README.md)
-- [PDF walkthrough](docs/walkthrough.pdf)
-- [Source and SQL](projects/f1/)
+`ingest.py` saves session, driver, lap and stint data with a manifest of file hashes and counts. `transform.py` validates those records and attaches tyre context by matching each lap to a stint range for the same driver and session. If ranges overlap, the lap stays inspectable but does not enter a compound comparison.
 
-The PDF was written for the combined portfolio: substitute this checkout folder for its original Windows folder. F1/NFL project switching no longer applies; the standalone app opens its own sport directly. Commands using `projects/f1/` remain valid. Some original documentation links refer to the combined portfolio, available at https://github.com/davidLfu/sports-data-portfolio.
+SQL calculates the summaries in SQLite. The default pace filter keeps laps within 1.07 times each driver's best accepted lap in the same session and compound. A valid but slow lap can therefore appear in the lap report while being absent from a pace summary. The filter is an analysis heuristic, not an official classification rule.
 
-Cover artwork is an illustration, not an application screenshot. These are descriptive educational tools, not production or live services. See project documentation for data provenance and metric limitations.
+Every build writes a new run folder. Only after the database and reports finish does it update `projects/f1/output/explorer/current.json`. The app follows that pointer. A failed later build leaves the previous completed result available.
+
+## What the example shows
+
+The bundled snapshot contains 950 source laps, of which 803 pass validation and 413 enter the default pace comparison. All 803 accepted laps have one unambiguous stint match in this snapshot. The [walkthrough](docs/walkthrough.md) explains what those counts mean and how to change the threshold without overwriting your default analysis.
+
+Team means are weighted by lap count. Teammate gaps compare medians and require at least three eligible laps per driver by default. Neither controls for fuel, traffic, weather or practice run plans, so a faster observed median is not evidence of a driver's underlying skill advantage.
+
+## Where to read next
+
+- [Walkthrough, with setup and worked examples](docs/walkthrough.md) / [PDF version](docs/walkthrough.pdf)
+- [Code reading map](projects/f1/README.md)
+- [Design and recovery details](projects/f1/ARCHITECTURE.md)
+
+`projects/f1/tool.py` is the current explorer entry point. `projects/f1/pipeline.py` is an earlier one-session exercise retained with its tests. `python projects/run_all.py` builds both.
+
+After building, run `python -m unittest discover -s tests -v`. There are 18 pipeline tests and one optional Streamlit test at this revision. GitHub Actions builds the example and runs both kinds of checks.
+
+## Scope and attribution
+
+This is a historical batch-analysis project, not a live race feed or a production service. The data comes from [OpenF1](https://openf1.org/docs/), an unofficial source. Source URLs and retrieval metadata are included in the snapshot manifest. Cover artwork is an illustration rather than an app screenshot.
+
+Developed with AI assistance as a student portfolio project. The documentation describes the implemented behavior and the assumptions needed to interpret it.
