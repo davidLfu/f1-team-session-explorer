@@ -1,10 +1,28 @@
+<p align="center">
+  <img src="docs/cover.png" alt="F1 Team & Session Explorer - illustrated project cover" width="880">
+</p>
+
 # F1 Team & Session Explorer
+
+Reproducible session analysis with Python, SQLite and Streamlit.
+
+[![Project checks](https://github.com/davidLfu/f1-team-session-explorer/actions/workflows/checks.yml/badge.svg)](https://github.com/davidLfu/f1-team-session-explorer/actions/workflows/checks.yml)
+
+[Quick start](#try-the-saved-example) · [Walkthrough](docs/walkthrough.md) · [PDF guide](docs/walkthrough.pdf) · [Code map](projects/f1/README.md)
+
+---
 
 Practice lap times are easy to rank and harder to compare fairly. Drivers use different tyres, complete different numbers of laps and follow different run plans. This project makes it easier to look at those differences before drawing a conclusion from a timing sheet.
 
 The app explores team, driver, teammate, stint and lap data from Singapore 2023 Practice 1 and Practice 2. Its main engineering focus is reproducibility: keeping the original source files, recording the analysis settings and making sure an interrupted build does not replace the last usable result.
 
-![F1 project cover](docs/cover.png)
+### At a glance
+
+| Source | Included example | Analysis focus |
+| --- | --- | --- |
+| OpenF1 historical data | Singapore 2023 FP1 + FP2 | Reproducibility and team comparisons |
+
+**Saved snapshot:** 950 source laps / 803 accepted laps / 413 pace-filtered laps.
 
 ## Try the saved example
 
@@ -56,3 +74,7 @@ After building, run `python -m unittest discover -s tests -v`. There are 18 pipe
 This is a historical batch-analysis project, not a live race feed or a production service. The data comes from [OpenF1](https://openf1.org/docs/), an unofficial source. Source URLs and retrieval metadata are included in the snapshot manifest. Cover artwork is an illustration rather than an app screenshot.
 
 Developed with AI assistance as a student portfolio project. The documentation describes the implemented behavior and the assumptions needed to interpret it.
+
+---
+
+**More projects:** [NFL Team & Game Explorer](https://github.com/davidLfu/nfl-team-game-explorer) · [VALORANT Round-Event Analytics](https://github.com/davidLfu/valorant-round-event-analytics)

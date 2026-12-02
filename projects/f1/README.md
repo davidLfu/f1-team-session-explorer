@@ -1,5 +1,7 @@
 # Reading the F1 code
 
+[Project overview](../../README.md) · [Walkthrough](../../docs/walkthrough.md) · [PDF guide](../../docs/walkthrough.pdf)
+
 Start with [the repository README](../../README.md) to run the example. The [walkthrough](../../docs/walkthrough.md) explains the pipeline with worked examples; [the PDF](../../docs/walkthrough.pdf) contains the same material.
 
 ## Read in execution order
