@@ -1,4 +1,5 @@
 """Transactional SQLite batch rebuilds and SQL-driven report exports."""
+
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -23,8 +24,10 @@ def build(project, output, tables):
             with conn:
                 for table, columns, rows in tables:
                     placeholders = ",".join("?" for _ in columns)
-                    conn.executemany(f"INSERT INTO {table} ({','.join(columns)}) VALUES ({placeholders})",
-                                     [tuple(row[column] for column in columns) for row in rows])
+                    conn.executemany(
+                        f"INSERT INTO {table} ({','.join(columns)}) VALUES ({placeholders})",
+                        [tuple(row[column] for column in columns) for row in rows],
+                    )
                 if conn.execute("PRAGMA foreign_key_check").fetchall():
                     raise ValueError("Warehouse contains orphan records")
         staging.replace(destination)

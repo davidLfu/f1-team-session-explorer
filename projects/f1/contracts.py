@@ -1,4 +1,5 @@
 """Source contracts; excluded laps remain available in the audit trail."""
+
 import math
 from datetime import datetime
 
@@ -18,7 +19,10 @@ def finite_positive(value):
 def session_reason(row):
     if not integer(row.get("session_key")) or not integer(row.get("meeting_key")):
         return "invalid session or meeting key"
-    if not all(text(row.get(k)) for k in ("session_name", "session_type", "circuit_short_name", "date_start")):
+    if not all(
+        text(row.get(k))
+        for k in ("session_name", "session_type", "circuit_short_name", "date_start")
+    ):
         return "missing session metadata"
     try:
         if datetime.fromisoformat(row["date_start"]).tzinfo is None:
@@ -37,7 +41,16 @@ def driver_reason(row):
 
 
 def stint_reason(row):
-    if not all(integer(row.get(k)) for k in ("session_key", "driver_number", "stint_number", "lap_start", "lap_end")):
+    if not all(
+        integer(row.get(k))
+        for k in (
+            "session_key",
+            "driver_number",
+            "stint_number",
+            "lap_start",
+            "lap_end",
+        )
+    ):
         return "invalid or incomplete stint bounds"
     if row["lap_end"] < row["lap_start"]:
         return "reversed stint bounds"
@@ -50,7 +63,9 @@ def stint_reason(row):
 
 
 def lap_reason(row):
-    if not all(integer(row.get(k)) for k in ("session_key", "driver_number", "lap_number")):
+    if not all(
+        integer(row.get(k)) for k in ("session_key", "driver_number", "lap_number")
+    ):
         return "invalid lap key"
     if not finite_positive(row.get("lap_duration")):
         return "untimed or invalid duration"

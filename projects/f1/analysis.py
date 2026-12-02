@@ -1,4 +1,5 @@
 """Read-only, parameterized exploration of a published F1 warehouse."""
+
 import json
 import sqlite3
 from contextlib import closing
@@ -28,7 +29,11 @@ def report(database, name, session=None, team=None, min_laps=3):
         raise ValueError("Invalid report or minimum lap count")
     params = dict(session=session, team=team, min_laps=min_laps)
     if name in ("teams", "teammates", "stints"):
-        filename = {"teams":"team_pace", "teammates":"teammates", "stints":"stint_pace"}[name]
+        filename = {
+            "teams": "team_pace",
+            "teammates": "teammates",
+            "stints": "stint_pace",
+        }[name]
         sql = (HERE / "sql" / (filename + ".sql")).read_text(encoding="utf-8")
     else:
         view = "driver_compound_pace" if name == "drivers" else "lap_context"
