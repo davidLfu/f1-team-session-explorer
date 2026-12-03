@@ -47,7 +47,7 @@ def export_data(destination=None, snapshot=None):
                 with (destination / f"{table}.csv").open(
                     "w", newline="", encoding="utf-8"
                 ) as handle:
-                    writer = csv.writer(handle)
+                    writer = csv.writer(handle, lineterminator="\n")
                     writer.writerow(columns)
                     writer.writerows(rows)
                 counts[table] = len(rows)
