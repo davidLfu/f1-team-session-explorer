@@ -1,0 +1,25 @@
+// Reference copy: these measures are already included in the model.
+
+// Number of accepted laps in the current filter context.
+Accepted laps =
+COUNTROWS(Laps)
+
+// Eligibility is calculated by the existing SQL pace policy before export.
+Pace laps =
+CALCULATE(COUNTROWS(Laps), KEEPFILTERS(Laps[is_pace_lap] = 1))
+
+// Lap-weighted mean. Blank until one session and compound are selected.
+Mean pace (s) =
+IF(HASONEVALUE(Sessions[session_key]) && HASONEVALUE(Laps[compound]), CALCULATE(AVERAGE(Laps[lap_duration]), KEEPFILTERS(Laps[is_pace_lap] = 1)))
+
+// Median of eligible laps, not an average of precomputed driver medians.
+Median pace (s) =
+IF(HASONEVALUE(Sessions[session_key]) && HASONEVALUE(Laps[compound]), CALCULATE(MEDIAN(Laps[lap_duration]), KEEPFILTERS(Laps[is_pace_lap] = 1)))
+
+// Select one session and driver for the lap chart.
+Lap time (s) =
+IF(HASONEVALUE(Sessions[session_key]) && HASONEVALUE(Laps[driver_key]), AVERAGE(Laps[lap_duration]))
+
+// Interpretation boundary shown in the report.
+Reading note =
+"Select one session and compound for pace. Fuel, traffic and run plans are not controlled."

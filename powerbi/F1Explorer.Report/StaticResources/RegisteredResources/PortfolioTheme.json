@@ -1,0 +1,13 @@
+{
+  "name": "F1Explorer",
+  "dataColors": [
+    "#008F95",
+    "#19374A",
+    "#7899A6",
+    "#D99045",
+    "#89968A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#19374A",
+  "tableAccent": "#008F95"
+}

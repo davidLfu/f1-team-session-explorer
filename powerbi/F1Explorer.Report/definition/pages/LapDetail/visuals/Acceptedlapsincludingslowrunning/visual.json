@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "Acceptedlapsincludingslowrunning",
+  "position": {
+    "x": 20,
+    "y": 410,
+    "width": 1240,
+    "height": 290,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "session_name"
+                }
+              },
+              "queryRef": "Laps.session_name",
+              "nativeQueryRef": "session_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "full_name"
+                }
+              },
+              "queryRef": "Laps.full_name",
+              "nativeQueryRef": "full_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "lap_number"
+                }
+              },
+              "queryRef": "Laps.lap_number",
+              "nativeQueryRef": "lap_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "lap_duration"
+                }
+              },
+              "queryRef": "Laps.lap_duration",
+              "nativeQueryRef": "lap_duration"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "compound"
+                }
+              },
+              "queryRef": "Laps.compound",
+              "nativeQueryRef": "compound"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "stint_number"
+                }
+              },
+              "queryRef": "Laps.stint_number",
+              "nativeQueryRef": "stint_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "stint_status"
+                }
+              },
+              "queryRef": "Laps.stint_status",
+              "nativeQueryRef": "stint_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "is_pace_lap"
+                }
+              },
+              "queryRef": "Laps.is_pace_lap",
+              "nativeQueryRef": "is_pace_lap"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Accepted laps including slow running'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

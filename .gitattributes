@@ -7,3 +7,6 @@
 projects/**/data/** -text
 *.pdf binary
 *.png binary
+
+# Keep bundled Power BI CSV bytes identical across platforms.
+powerbi/data/*.csv -text

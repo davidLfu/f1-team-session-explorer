@@ -4,11 +4,11 @@
 
 # F1 Team & Session Explorer
 
-Reproducible session analysis with Python, SQLite and Streamlit.
+Reproducible session analysis with Python, SQLite, Streamlit and Power BI.
 
 [![Project checks](https://github.com/davidLfu/f1-team-session-explorer/actions/workflows/checks.yml/badge.svg)](https://github.com/davidLfu/f1-team-session-explorer/actions/workflows/checks.yml)
 
-[Quick start](#try-the-saved-example) · [Walkthrough](docs/walkthrough.md) · [PDF guide](docs/walkthrough.pdf) · [Code map](projects/f1/README.md)
+[Quick start](#try-the-saved-example) · [Power BI](powerbi/README.md) · [Walkthrough](docs/walkthrough.md) · [PDF guide](docs/walkthrough.pdf) · [Code map](projects/f1/README.md)
 
 ---
 
@@ -44,6 +44,10 @@ python -m venv .venv
 ```
 
 On macOS/Linux, use `.venv/bin/python` instead. Open the local URL printed by Streamlit. Start with Practice 1, Ferrari and Drivers; compare sample counts and compounds, then inspect the individual laps behind the medians. Keep the terminal running while using the app.
+
+## Power BI report
+
+An editable two-page Power BI project is included alongside the Streamlit app. It has related data tables, slicers and DAX measures, with a Python exporter that reuses this project's SQL pipeline. See the [Power BI setup and model guide](powerbi/README.md) for opening and refreshing it. Desktop rendering and refresh still need verification in Power BI Desktop; the definitions and exported data have been checked separately.
 
 ## How the result is built
 

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "Driversamplesandpace",
+  "position": {
+    "x": 640,
+    "y": 250,
+    "width": 620,
+    "height": 340,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Drivers"
+                    }
+                  },
+                  "Property": "full_name"
+                }
+              },
+              "queryRef": "Drivers.full_name",
+              "nativeQueryRef": "full_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "Pace laps"
+                }
+              },
+              "queryRef": "Laps.Pace laps",
+              "nativeQueryRef": "Pace laps"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "Mean pace (s)"
+                }
+              },
+              "queryRef": "Laps.Mean pace (s)",
+              "nativeQueryRef": "Mean pace (s)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Laps"
+                    }
+                  },
+                  "Property": "Median pace (s)"
+                }
+              },
+              "queryRef": "Laps.Median pace (s)",
+              "nativeQueryRef": "Median pace (s)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Driver samples and pace'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
